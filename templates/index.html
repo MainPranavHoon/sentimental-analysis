@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Movie Sentiment Analysis</h1>
+            <p>Analyze the audience sentiment of any movie instantly.</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="movie-input" placeholder="Enter movie title (e.g. Inception)...">
+                <button id="search-btn">Analyze</button>
+            </div>
+        </div>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Scanning the multiverse of reviews...</p>
+        </div>
+
+        <div id="movie-selection" class="hidden">
+            <h2>Select a Movie</h2>
+            <div id="movie-list" class="movie-grid"></div>
+        </div>
+
+        <div id="results" class="hidden">
+            <div class="overall-score-card">
+                <div class="score-ring" id="score-ring">
+                    <span id="overall-score">0</span>
+                    <span class="label">Sentiment Score</span>
+                </div>
+                <div class="verdict">
+                    <h2 id="overall-verdict">Positive</h2>
+                    <p>Based on recent audience reviews (Custom Model)</p>
+                </div>
+            </div>
+
+            <div class="reviews-section">
+                <h3>Recent Reviews</h3>
+                <div id="reviews-list" class="reviews-grid"></div>
+            </div>
+            
+            <button id="reset-btn">Analyze Another Movie</button>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

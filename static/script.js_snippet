@@ -1,0 +1,58 @@
+function displayResults(data) {
+    // Overall Score
+    const scoreRing = document.getElementById('score-ring');
+    const overallScore = document.getElementById('overall-score');
+    const verdict = document.getElementById('overall-verdict');
+
+    const percentage = Math.round((data.overall_score + 1) * 50);
+    overallScore.textContent = `${percentage}%`;
+    
+    scoreRing.className = 'score-ring';
+    verdict.className = '';
+    
+    if (data.overall_sentiment === 'Positive') {
+        scoreRing.classList.add('positive');
+        verdict.style.color = 'var(--positive)';
+    } else if (data.overall_sentiment === 'Negative') {
+        scoreRing.classList.add('negative');
+        verdict.style.color = 'var(--negative)';
+    } else {
+        scoreRing.classList.add('neutral');
+        verdict.style.color = 'var(--neutral)';
+    }
+    
+    verdict.textContent = data.overall_sentiment;
+    
+    // Reviews
+    const reviewsList = document.getElementById('reviews-list');
+    reviewsList.innerHTML = '';
+    
+    data.reviews.forEach(review => {
+        const reviewCard = document.createElement('div');
+        
+        // Sentiment Border Color
+        let sentimentClass = 'neutral';
+        if (review.sentiment === 'positive') sentimentClass = 'positive';
+        if (review.sentiment === 'negative') sentimentClass = 'negative';
+
+        reviewCard.className = `review-card ${sentimentClass}`;
+        
+        reviewCard.innerHTML = `
+            <div class="review-header">
+                <span class="review-rating"><i class="fas fa-star"></i> ${review.rating}</span>
+                <span class="review-title">${review.title}</span>
+            </div>
+            <div class="review-content">
+                ${review.text}
+            </div>
+            <div class="review-footer">
+                <span class="sentiment-badge ${sentimentClass}">${review.sentiment.toUpperCase()}</span>
+                <!-- Could add helpful counts here if we had them -->
+            </div>
+        `;
+        
+        reviewsList.appendChild(reviewCard);
+    });
+
+    document.getElementById('results').classList.remove('hidden');
+}
